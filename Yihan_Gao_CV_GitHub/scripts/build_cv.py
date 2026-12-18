@@ -9,7 +9,7 @@ import shutil
 from pathlib import Path
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER, TA_RIGHT
+from reportlab.lib.enums import TA_CENTER, TA_RIGHT, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
@@ -131,7 +131,7 @@ def build_pdf(data, lang):
 
     def numbered(items):
         for i, item in enumerate(items, 1):
-            para = ParagraphStyle(f"entry{i}", parent=body, leftIndent=21, firstLineIndent=-21, spaceAfter=5)
+            para = ParagraphStyle(f"entry{i}", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=5)
             story.append(KeepTogether([p(f"[{i}] " + pub_markup(item, lang), para)]))
 
     story.append(p(esc(tr(data["name"], lang)), title))
@@ -175,12 +175,12 @@ def build_pdf(data, lang):
         if item.get("url"):
             title_text = f'<a href="{esc(item["url"])}" color="#26323b">{title_text}</a>'
         text = f'[{i}] {title_text}. <i>{esc(tr(item["event"], lang))}</i>. {esc(tr(item["location"], lang))}, {esc(tr(item["dates"], lang))}.'
-        story.append(p(text, ParagraphStyle("talk", parent=body, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
+        story.append(p(text, ParagraphStyle("talk", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
 
     section("projects")
     for i, item in enumerate(data["projects"], 1):
         text = f'[{i}] {esc(tr(item["title"], lang))}. {esc(tr(item["funder"], lang))}. {esc(item["dates"])}. <b>{esc(tr(item["role"], lang))}.</b>'
-        story.append(p(text, ParagraphStyle("project", parent=body, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
+        story.append(p(text, ParagraphStyle("project", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
 
     section("awards")
     for item in data["awards"]:
@@ -218,7 +218,7 @@ header{text-align:center}h1{font-size:42px;line-height:1.2;margin:0 0 12px}heade
 .affiliation{font-size:14px;white-space:nowrap}@media(max-width:700px){.affiliation{white-space:normal}}
 .links{display:flex;justify-content:center;gap:10px 20px;flex-wrap:wrap;font-size:15px}.toolbar{max-width:960px;margin:25px auto 0;display:flex;gap:12px;justify-content:flex-end;padding:0 15px;font:14px/1.6 system-ui,sans-serif}
 .toolbar a{border:1px solid #cbd3db;padding:5px 14px;background:white;border-radius:4px}h2{color:var(--blue);font-size:19px;line-height:1.3;border-bottom:1px solid var(--line);margin:26px 0 10px;text-transform:uppercase;letter-spacing:.04em}
-.entry{margin:0 0 12px;break-inside:avoid}.entry-head{display:flex;justify-content:space-between;gap:20px}.date{color:var(--muted);text-align:right;font-size:15px;flex-shrink:0}.detail{margin:1px 0}.research{display:grid;grid-template-columns:1fr 1fr;gap:30px}.research ol{padding-left:24px;margin:6px 0}.pubs{list-style:none;counter-reset:pub;padding-left:30px;margin:0}.pubs li{counter-increment:pub;margin-bottom:12px;position:relative;break-inside:avoid}.pubs li:before{content:'[' counter(pub) ']';position:absolute;left:-30px;color:var(--blue)}
+.entry{margin:0 0 12px;break-inside:avoid}.entry-head{display:flex;justify-content:space-between;gap:20px}.date{color:var(--muted);text-align:right;font-size:15px;flex-shrink:0}.detail{margin:1px 0}.research{display:grid;grid-template-columns:1fr 1fr;gap:30px}.research ol{padding-left:24px;margin:6px 0}.pubs{list-style:none;counter-reset:pub;padding-left:30px;margin:0}.pubs li{text-align:justify;text-align-last:left;counter-increment:pub;margin-bottom:12px;position:relative;break-inside:avoid}.pubs li:before{content:'[' counter(pub) ']';position:absolute;left:-30px;color:var(--blue)}
 .subtle{color:var(--muted);font-size:15px}footer{margin-top:30px;font-size:13px;color:var(--muted)}.zh{font-family:'Noto Serif SC','Songti SC','SimSun',serif}
 @media(max-width:650px){body{font-size:16px}.sheet{margin:12px 0;padding:30px 22px}.toolbar{margin-top:12px;justify-content:flex-start;flex-wrap:wrap}.entry-head{display:block}.date{text-align:left}.research{grid-template-columns:1fr;gap:12px}h1{font-size:34px}}
 @media print{body{background:white;font-size:10.5pt}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.toolbar{display:none}h2{break-after:avoid}.date{font-size:9pt}a{color:inherit}header h1{font-size:25pt}@page{size:A4;margin:17mm}}
