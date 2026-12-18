@@ -131,7 +131,7 @@ def build_pdf(data, lang):
 
     def numbered(items):
         for i, item in enumerate(items, 1):
-            para = ParagraphStyle(f"entry{i}", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=5)
+            para = ParagraphStyle(f"entry{i}", parent=body, alignment=TA_JUSTIFY, wordWrap=None, leftIndent=21, firstLineIndent=-21, spaceAfter=5)
             story.append(KeepTogether([p(f"[{i}] " + pub_markup(item, lang), para)]))
 
     story.append(p(esc(tr(data["name"], lang)), title))
@@ -175,12 +175,14 @@ def build_pdf(data, lang):
         if item.get("url"):
             title_text = f'<a href="{esc(item["url"])}" color="#26323b">{title_text}</a>'
         text = f'[{i}] {title_text}. <i>{esc(tr(item["event"], lang))}</i>. {esc(tr(item["location"], lang))}, {esc(tr(item["dates"], lang))}.'
-        story.append(p(text, ParagraphStyle("talk", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
+        story.append(p(text, ParagraphStyle("talk", parent=body, alignment=TA_JUSTIFY, wordWrap=None, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
 
     section("projects")
     for i, item in enumerate(data["projects"], 1):
         text = f'[{i}] {esc(tr(item["title"], lang))}. {esc(tr(item["funder"], lang))}. {esc(item["dates"])}. <b>{esc(tr(item["role"], lang))}.</b>'
-        story.append(p(text, ParagraphStyle("project", parent=body, alignment=TA_JUSTIFY, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
+        if lang == "zh" and "，" in item["funder"]["zh"]:
+            text = text.replace("，", "， ").replace(item["dates"], item["dates"].replace("-", " – "))
+        story.append(p(text, ParagraphStyle("project", parent=body, alignment=TA_JUSTIFY, wordWrap=None, leftIndent=21, firstLineIndent=-21, spaceAfter=6)))
 
     section("awards")
     for item in data["awards"]:
@@ -277,3 +279,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
