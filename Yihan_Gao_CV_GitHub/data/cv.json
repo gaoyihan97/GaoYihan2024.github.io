@@ -252,7 +252,7 @@
       "details": "",
       "status": {
         "en": "In progress",
-        "zh": "研究进行中"
+        "zh": "在研"
       }
     }
   ],
@@ -261,60 +261,60 @@
       "code": "AAE3009",
       "title": {
         "en": "Operations Research and Computational Analytics in Air Transport Operations",
-        "zh": "航空运输运营中的运筹学与计算分析"
+        "zh": "Operations Research and Computational Analytics in Air Transport Operations"
       },
       "dates": {
         "en": "2023, Semester 1; 2025 and 2026, Semester 1 (tutorials)",
-        "zh": "2024 年第一学期；2025、2026 年第一学期（习题课）"
+        "zh": "2023, Semester 1; 2025 and 2026, Semester 1 (tutorials)"
       },
       "role": {
         "en": "Teaching Assistant",
-        "zh": "助教"
+        "zh": "Teaching Assistant"
       }
     },
     {
       "code": "AAE5102",
       "title": {
         "en": "Operations Research, Resource Planning and Engineering Management in Aviation",
-        "zh": "航空运筹学、资源规划与工程管理"
+        "zh": "Operations Research, Resource Planning and Engineering Management in Aviation"
       },
       "dates": {
         "en": "2024, Semester 1",
-        "zh": "2024 年，第一学期"
+        "zh": "2024, Semester 1"
       },
       "role": {
         "en": "Teaching Assistant",
-        "zh": "助教"
+        "zh": "Teaching Assistant"
       }
     },
     {
       "code": "AAE6106",
       "title": {
         "en": "Networked Transportation and Air Traffic Systems",
-        "zh": "网络化交通与空中交通系统"
+        "zh": "Networked Transportation and Air Traffic Systems"
       },
       "dates": {
-        "en": "2024, Semester 2",
-        "zh": "2024 年，第二学期"
+        "en": "2025, Semester 2",
+        "zh": "2025, Semester 2"
       },
       "role": {
         "en": "Teaching Assistant",
-        "zh": "助教"
+        "zh": "Teaching Assistant"
       }
     },
     {
       "code": "AAE3010",
       "title": {
         "en": "Airline Operations",
-        "zh": "航空公司运营"
+        "zh": "Airline Operations"
       },
       "dates": {
         "en": "2023, Semester 2",
-        "zh": "2023 年，第二学期"
+        "zh": "2023, Semester 2"
       },
       "role": {
         "en": "Teaching Assistant",
-        "zh": "助教"
+        "zh": "Teaching Assistant"
       }
     }
   ],
@@ -323,7 +323,7 @@
       "title": "Dynamic sharing strategies for bus charging systems with public access",
       "event": {
         "en": "The 17th International Workshop on Computational Transportation Science (CTS 2026)",
-        "zh": "第十七届计算交通科学国际研讨会（CTS 2026）"
+        "zh": "The 17th International Workshop on Computational Transportation Science (CTS 2026)"
       },
       "dates": {
         "en": "Aug 7-9, 2026",
@@ -338,7 +338,7 @@
       "title": "Robust planning of bus fleet electrification and charging facility deployment",
       "event": {
         "en": "12th Triennial Symposium on Transportation Analysis (TRISTAN XII)",
-        "zh": "第十二届交通运输分析三年一度国际研讨会（TRISTAN XII）"
+        "zh": "12th Triennial Symposium on Transportation Analysis (TRISTAN XII)"
       },
       "dates": {
         "en": "Jun 22-27, 2025",
@@ -354,7 +354,7 @@
       "title": "Optimizing parking and charging services for electric autonomous vehicles considering vehicle-to-grid facilities",
       "event": {
         "en": "World Transport Convention (WTC 2024)",
-        "zh": "2024 世界交通运输大会（WTC 2024）"
+        "zh": "World Transport Convention (WTC 2024)"
       },
       "dates": {
         "en": "Jun 26-29, 2024",
@@ -369,7 +369,7 @@
       "title": "Joint optimization of vehicle-to-grid facilities and parking and charging services in the era of electric autonomous vehicles",
       "event": {
         "en": "27th International Conference of Hong Kong Society for Transportation Studies (HKSTS 2023)",
-        "zh": "第二十七届香港交通研究学会国际会议（HKSTS 2023）"
+        "zh": "27th International Conference of Hong Kong Society for Transportation Studies (HKSTS 2023)"
       },
       "dates": {
         "en": "2023",
@@ -384,7 +384,7 @@
       "title": "Integrated optimization of train stop planning and seat allocation for railway systems under equilibrium travel choice and elastic demand",
       "event": {
         "en": "4th International Symposium on Multimodal Transportation",
-        "zh": "第四届多模式交通运输国际研讨会"
+        "zh": "4th International Symposium on Multimodal Transportation"
       },
       "dates": {
         "en": "2021",
@@ -400,11 +400,11 @@
     {
       "title": {
         "en": "Three Birds, One Stone: Electric Vehicle Fleet Management for Synergizing Ride-hailing, Delivery, and Vehicle-to-grid Services",
-        "zh": "一石三鸟：协同网约车、配送与车-网服务的电动汽车车队管理"
+        "zh": "Three Birds, One Stone: Electric Vehicle Fleet Management for Synergizing Ride-hailing, Delivery, and Vehicle-to-grid Services"
       },
       "funder": {
         "en": "Research Grants Council of Hong Kong",
-        "zh": "香港研究资助局"
+        "zh": "Research Grants Council of Hong Kong"
       },
       "dates": "2027-2029",
       "role": {
@@ -461,8 +461,8 @@
   "awards": [
     {
       "title": {
-        "en": "Commendation Award, Arup Research Competition",
-        "zh": "Arup Research Competition 表彰奖"
+        "en": "Arup Research Competition",
+        "zh": "Arup Research Competition"
       },
       "year": "2025"
     },
