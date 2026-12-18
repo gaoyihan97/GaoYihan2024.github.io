@@ -87,10 +87,10 @@ def pub_markup(item, lang):
 
 
 HEADINGS = {
-    "education": ("Education", "教育背景"), "research": ("Research Interests", "研究方向"),
-    "experience": ("Research Experience", "科研经历"), "working": ("Working Papers", "工作论文"),
-    "journals": ("Journal Publications", "期刊论文"), "chapters": ("Book Chapters", "著作章节"),
-    "teaching": ("Teaching Experience", "教学经历"), "presentations": ("Conference Presentations", "会议报告"),
+    "education": ("Education", "教育经历"), "research": ("Research Interests", "研究方向"),
+    "experience": ("Research Experience", "科研经历"), "working": ("Working Papers", "在研论文"),
+    "journals": ("Journal Publications", "期刊论文"), "chapters": ("Book Chapters", "书籍章节"),
+    "teaching": ("Teaching Experience", "教学经历"), "presentations": ("Conference Presentations", "会议报告/论文"),
     "projects": ("Research Projects", "科研项目"), "awards": ("Awards and Honors", "奖励与荣誉"),
 }
 
@@ -145,7 +145,7 @@ def build_pdf(data, lang):
         pair(f'<b>{esc(tr(item["institution"], lang))}</b><br/>{esc(tr(item["degree"], lang))}', f'{esc(tr(item["location"], lang))}<br/>{esc(tr(item["dates"], lang))}', esc(tr(item["detail"], lang)))
 
     section("research")
-    story.append(p(("Research topics: " if lang == "en" else "研究领域：") + "; ".join(esc(x) for x in data["research"]["topics"][lang])))
+    story.append(p(("Research topics: " if lang == "en" else "研究方向：") + "; ".join(esc(x) for x in data["research"]["topics"][lang])))
     if data["research"].get("methods", {}).get(lang):
         story.append(p(("Research methods: " if lang == "en" else "研究方法：") + "; ".join(esc(x) for x in data["research"]["methods"][lang])))
 
@@ -229,7 +229,7 @@ def build_html(data, lang):
     def entry(left, right="", detail=""):
         return f'<div class="entry"><div class="entry-head"><div>{left}</div><div class="date">{right}</div></div>{f"<p class=detail>{detail}</p>" if detail else ""}</div>'
     section("education", "".join(entry(f'<b>{esc(tr(x["institution"], lang))}</b><br>{esc(tr(x["degree"], lang))}', esc(tr(x["dates"], lang)), esc(tr(x["detail"], lang))) for x in data["education"]))
-    research_html = "<p>" + ("Research topics: " if lang == "en" else "研究领域：") + "; ".join(esc(x) for x in data["research"]["topics"][lang]) + "</p>"
+    research_html = "<p>" + ("Research topics: " if lang == "en" else "研究方向：") + "; ".join(esc(x) for x in data["research"]["topics"][lang]) + "</p>"
     if data["research"].get("methods", {}).get(lang):
         research_html += "<p>" + ("Research methods: " if lang == "en" else "研究方法：") + "; ".join(esc(x) for x in data["research"]["methods"][lang]) + "</p>"
     section("research", research_html)
