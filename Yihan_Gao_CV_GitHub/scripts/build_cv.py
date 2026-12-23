@@ -148,9 +148,9 @@ def build_pdf(data, lang):
 
     section("research")
     research_separator = "; " if lang == "en" else "；"
-    story.append(p(("Research topics: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang])))
+    story.append(p(("Topics: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang])))
     if data["research"].get("methods", {}).get(lang):
-        story.append(p(("Research methods: " if lang == "en" else "研究方法：") + research_separator.join(esc(x) for x in data["research"]["methods"][lang])))
+        story.append(p(("Methodologies: " if lang == "en" else "研究方法：") + research_separator.join(esc(x) for x in data["research"]["methods"][lang])))
 
     section("experience")
     for item in data["experience"]:
