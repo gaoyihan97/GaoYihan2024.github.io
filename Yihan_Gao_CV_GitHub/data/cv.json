@@ -126,8 +126,7 @@
       }
     }
   ],
-  "research": {
-    "topics": {
+    "Research Interests": {
       "en": [
         "Electrified and Automated Transportation",
         "Transport Dynamics",
@@ -139,7 +138,7 @@
         "铁路运营管理"
       ]
     },
-    "methods": {
+    "Methodologies": {
       "en": [
         "Equilibrium Analysis",
         "Optimization Algorithm Design",
@@ -150,7 +149,6 @@
         "优化算法设计",
         "解析建模"
       ]
-    }
   },
   "journal_publications": [
     {
