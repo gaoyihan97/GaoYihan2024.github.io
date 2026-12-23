@@ -126,6 +126,7 @@
       }
     }
   ],
+  "Research": {
     "Topics": {
       "en": [
         "Electrified and Automated Transportation",
@@ -149,6 +150,7 @@
         "优化算法设计",
         "解析建模"
       ]
+    }
   },
   "journal_publications": [
     {
