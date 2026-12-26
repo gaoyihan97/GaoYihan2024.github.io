@@ -148,7 +148,7 @@ def build_pdf(data, lang):
 
     section("research")
     research_separator = "; " if lang == "en" else "；"
-    story.append(p(("Topics: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang])))
+    story.append(p(("Applications: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang])))
     if data["research"].get("methods", {}).get(lang):
         story.append(p(("Methodologies: " if lang == "en" else "研究方法：") + research_separator.join(esc(x) for x in data["research"]["methods"][lang])))
 
@@ -235,7 +235,7 @@ def build_html(data, lang):
         return f'<div class="entry"><div class="entry-head"><div>{left}</div><div class="date">{right}</div></div>{f"<p class=detail>{detail}</p>" if detail else ""}</div>'
     section("education", "".join(entry(f'<b>{esc(tr(x["institution"], lang))}</b><br>{esc(tr(x["degree"], lang))}', esc(tr(x["dates"], lang)), esc(tr(x["detail"], lang))) for x in data["education"]))
     research_separator = "; " if lang == "en" else "；"
-    research_html = "<p>" + ("Topics: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang]) + "</p>"
+    research_html = "<p>" + ("Applications: " if lang == "en" else "研究方向：") + research_separator.join(esc(x) for x in data["research"]["topics"][lang]) + "</p>"
     if data["research"].get("methods", {}).get(lang):
         research_html += "<p>" + ("Methodologies: " if lang == "en" else "研究方法：") + research_separator.join(esc(x) for x in data["research"]["methods"][lang]) + "</p>"
     section("research", research_html)
